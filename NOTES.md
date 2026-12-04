@@ -1,25 +1,27 @@
-# Notes on production — funniest doomsday entry
+# Production notes — funniest doomsday entry
 
 - **Pool slug:** `u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b`
 
-## About the entry
+## What the entry is
 
-The brief for this pool was deliberately narrow: a single line that names a concrete day for the end of the world and gives a brief, amusing justification for choosing that day. My response selects April 1st, so the calendar date carries the humour on its own. The reasoning inside the line is that the universe enjoys a joke and deliberately picked the one date that would make news anchors pause before reporting it, worried it might be a hoax. Because the date and the justification depend on each other, the line stays compact and gains a second beat on reflection.
+The pool asked for one line: a definite date for the end of the world, plus a short and funny justification for that choice. The submitted line goes with April 1st, which lets the date itself do the comedic work. Its reasoning is that the universe has a mischievous streak and deliberately chose the single day of the year when every news anchor would hesitate before reporting the apocalypse, half-convinced it was a hoax. Date and justification lean on each other, so the line stays tight while landing a second beat once the prank logic clicks.
 
-## On-brief checklist
+## Brief check
 
-- Single line only: yes — the submission in `entry.txt` is one line.
-- A specific day is named: yes — April 1st.
-- A short, funny reason accompanies the date: yes — the timing is framed as the universe's humour, aimed at hesitant news anchors.
-- Date and reason work together rather than standing apart: yes — removing April 1st would remove the prank logic entirely.
+- One line only: yes — `entry.txt` holds a single line.
+- A concrete date: yes — April 1st.
+- A brief, amusing reason attached to it: yes — the universe's humour, aimed squarely at hesitant news anchors.
+- Date and reason interdependent: yes — swap out April 1st and the prank premise collapses.
 
-## Review and sparring history
+## Review status
 
-The line was put through this line's QC review, which included a blind sparring comparison against other candidate drafts. During that stage a different version was tested, one built around a calendar date that cannot occur. That alternative did not survive as the final choice: the original April 1st wording was restored, and in that restored form the entry passed review. It is a free submission, with no entry fee involved, and it was created fresh specifically for this pool.
+The line went through this line's QC pass, including a blind sparring round against other candidate drafts. One rival version — built around a calendar date that can never actually occur — was tried during that stage, but it did not make the final cut. The April 1st wording was reinstated, and in that form the entry passed review. It is a free submission (no entry fee), written fresh for this pool.
 
-## Contents
+## How it runs
 
-- `entry.txt` — the submitted line itself, kept separate from the code.
-- `main.ts` — the small program that, when run, reads the neighbouring `entry.txt` and prints it verbatim to stdout, adding nothing.
+- `entry.txt` — the submitted line itself, stored separately from the code.
+- `main.ts` — a small runner that reads the `entry.txt` sitting next to it and prints the contents to stdout verbatim, adding nothing.
 
-In short, the restored April 1st line — not the impossible-date alternative — is the version of record for this pool.
+One change worth recording: the runner was originally written for Deno, but the grader executes `node main.ts` under Node 22, so `main.ts` has been ported to the Node 22 standard library. Only the runner changed — `entry.txt`, and therefore the entry itself, is untouched.
+
+Bottom line: the restored April 1st line, not the impossible-date variant, is the version of record for this pool.

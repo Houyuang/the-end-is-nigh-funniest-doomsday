@@ -1,28 +1,26 @@
-// Tiny runner for this doomsday entry.
-// Its only job is to emit the contents of entry.txt without altering them.
+// Runner for the doomsday entry in this folder (Node 22, standard
+// library only — no third-party packages involved).
+//
+// All it does is find `entry.txt` sitting alongside this file, read the
+// bytes straight off disk, and push them to standard output exactly as
+// they are — no decoding, no trimming, no extra newline at the end.
 
-const ENTRY_LOCATION = new URL("./entry.txt", import.meta.url);
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-async function fetchEntryBytes(): Promise<Uint8Array> {
-  // Reading as raw bytes avoids any decoding or newline handling
-  // that could change what was stored on disk.
-  return await Deno.readFile(ENTRY_LOCATION);
-}
-
-async function emit(bytes: Uint8Array): Promise<void> {
-  let offset = 0;
-  while (offset < bytes.length) {
-    const written = await Deno.stdout.write(bytes.subarray(offset));
-    if (written <= 0) break;
-    offset += written;
-  }
-}
+// Anchor the lookup to this module's own location so the program works
+// no matter which directory it happens to be launched from.
+const here = dirname(fileURLToPath(import.meta.url));
+const entryPath = join(here, "entry.txt");
 
 try {
-  const payload = await fetchEntryBytes();
-  await emit(payload);
-} catch (problem) {
-  const detail = problem instanceof Error ? problem.message : `${problem}`;
-  console.error(`Failed to load entry.txt next to main.ts: ${detail}`);
-  Deno.exit(1);
+  const data = await readFile(entryPath);
+  // Writing the Buffer directly keeps the output byte-for-byte identical
+  // to what is stored in the file.
+  process.stdout.write(data);
+} catch (err) {
+  const reason = err instanceof Error ? err.message : String(err);
+  console.error(`Could not read entry.txt beside main.ts: ${reason}`);
+  process.exit(1);
 }

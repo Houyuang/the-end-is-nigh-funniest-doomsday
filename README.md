@@ -1,6 +1,6 @@
 # The End Is Nigh — Funniest Doomsday
 
-This submission answers a one-line doomsday challenge with a date that is itself the punchline. By placing the end of the world on April 1st, the joke shifts away from the catastrophe and onto the people who would have to report it, stuck wondering whether the announcement is real or a prank.
+This entry tackles a one-line doomsday prompt by picking a date that doubles as the joke. Setting the end of the world on April 1st moves the humour away from the disaster itself and onto the people who would have to announce it, left second-guessing whether the news is genuine or an elaborate prank.
 
 > The world ends on April 1st — the universe has a sense of humour and wants every news anchor to hesitate before announcing it.
 
@@ -8,12 +8,12 @@ This submission answers a one-line doomsday challenge with a date that is itself
 [![rank](https://make.fun/badge/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b/Houyuang/the-end-is-nigh-funniest-doomsday/rank.svg)](https://make.fun/bounty/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b)
 [![reward](https://make.fun/badge/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b/Houyuang/the-end-is-nigh-funniest-doomsday/reward.svg)](https://make.fun/bounty/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b)
 
-## Running it
+## How to run
 
-In this folder, execute:
+You need Node 22 (the runner relies on the Node standard library only; it no longer uses Deno). From this directory, run:
 
 ```
-deno run --allow-read main.ts
+node main.ts
 ```
 
-The program looks for `entry.txt` beside itself, loads that file, and sends its contents to standard output unchanged.
+The script locates `entry.txt` in the same folder as itself, reads the file, and writes its contents to standard output exactly as stored — nothing added, nothing taken away.
